@@ -1,0 +1,25 @@
+# Makefile for Pure Fortran Galton Board
+
+FC = gfortran
+FFLAGS = -O3 -fopenmp -Wall -fno-range-check
+LDFLAGS = -lm -fopenmp
+
+TARGET = galton_fortran
+SRCS_F = main.f90
+OBJS = main.o
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(FC) $(OBJS) -o $(TARGET) $(LDFLAGS)
+
+main.o: main.f90
+	$(FC) $(FFLAGS) -c main.f90
+
+clean:
+	rm -f $(TARGET) $(OBJS) *.mod galton_board_fortran.bmp
+
+run: $(TARGET)
+	./$(TARGET) --balls 100000
+
+.PHONY: all clean run
